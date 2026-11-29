@@ -607,13 +607,10 @@ hari perdagangan berikutnya dan perbandingan metrik seperti akurasi serta F1 Mac
 
 ------------------------------------------------------------------------
 
->>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
 ## Lisensi
 
 Hak Cipta © 2026 **Roniarta Sibarani**. Dilisensikan di bawah [MIT
 License](LICENSE).
-<<<<<<< HEAD
-=======
 
 ------------------------------------------------------------------------
->>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
+
