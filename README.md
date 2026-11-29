@@ -544,8 +544,6 @@ yang tersedia di rentang Compose.
 
 ------------------------------------------------------------------------
 
-<<<<<<< HEAD
-=======
 ## Observability dan Dashboard Pemantauan Model
 
 LK-11 menambahkan Prometheus dan Grafana ke Docker Compose. Tiga replika
