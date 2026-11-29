@@ -456,9 +456,12 @@ Untuk menghentikan layanan:
 docker compose down
 ```
 
+<<<<<<< HEAD
 
 ------------------------------------------------------------------------
 
+=======
+>>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
 ## Serving Model dan Simulasi Scaling
 
 Pengujian dilakukan di Windows melalui VS Code PowerShell dan Docker Desktop.
@@ -541,7 +544,76 @@ yang tersedia di rentang Compose.
 
 ------------------------------------------------------------------------
 
+<<<<<<< HEAD
+=======
+## Observability dan Dashboard Pemantauan Model
+
+LK-11 menambahkan Prometheus dan Grafana ke Docker Compose. Tiga replika
+model tetap melayani inferensi melalui `POST /invocations`. Image
+`mlops-bbca:lk11` dibangun dari image `mlops-bbca:lk10` dan menambahkan
+endpoint `GET /metrics` untuk setiap replika.
+
+### Menjalankan layanan observability
+
+Jalankan dari folder utama proyek di PowerShell dengan Docker Desktop aktif.
+Siapkan image lokal `mlops-bbca:lk10` mengikuti langkah build pada bagian LK-10.
+
+```powershell
+docker compose config --quiet
+docker compose up -d --build --wait --wait-timeout 120 model-api prometheus grafana
+docker compose ps model-api prometheus grafana
+```
+
+Buka [Prometheus Targets](http://127.0.0.1:9090/targets) dan cek bahwa job
+`bbca-model-api` memiliki tiga target `UP`. Prometheus menemukan replika
+melalui DNS internal Docker dan mengambil metrik setiap 5 detik.
+
+Buka [Grafana](http://127.0.0.1:3000), lalu pilih dashboard
+**Monitoring BBCA.JK – LK-11**. Datasource Prometheus dan dashboard
+dimuat melalui konfigurasi dalam folder `grafana/`.
+
+### Mengulang simulasi trafik dan pergeseran input
+
+Pastikan `serving_input_example.json` dari model versi 1 tersedia di
+`mlartifacts/` sesuai lokasi yang dipakai pada bagian LK-10.
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\lk11_test_traffic.py
+```
+
+Skrip mengirim satu batch ke tiap replika secara bergiliran. Fase pertama
+menggunakan nilai RSI 14 asli. Fase kedua menggunakan salinan input dengan
+RSI 14 diatur menjadi 90. Masing-masing fase berlangsung 45 detik secara
+default. Gunakan rentang waktu **Last 5 minutes** di Grafana selama pengujian.
+
+Pada uji 29 November 2026, ketiga replika menerima 84 request pada fase
+baseline dan 93 request pada fase simulasi, sehingga totalnya 177 request
+berhasil. Rata-rata RSI 14 naik dari sekitar 66,7 menjadi 90, sedangkan proporsi
+prediksi Up tetap sekitar 60%. Latensi p95 sempat melampaui target 200 ms.
+
+### Membaca panel dashboard
+
+| Panel | Interpretasi |
+| --- | --- |
+| Replika yang berhasil dipantau | Jumlah target `bbca-model-api` yang berhasil di-scrape. |
+| Request per detik | Laju permintaan inferensi untuk setiap replika. |
+| Latensi inferensi p95 | Perkiraan persentil ke-95 per replika. Garis batas menandai target 200 ms dari LK-01. |
+| CPU dan RAM proses model | Penggunaan CPU proses inferensi dan resident set size (RSS) per replika. |
+| RSI 14 dan proporsi prediksi Up | Sinyal perubahan fitur masukan serta perubahan distribusi label prediksi. |
+
+RSI 14 dan proporsi Up dapat digunakan untuk investigasi pola pada input dan
+keluaran model. Evaluasi model decay membutuhkan label arah harga aktual pada
+hari perdagangan berikutnya dan perbandingan metrik seperti akurasi serta F1 Macro.
+
+------------------------------------------------------------------------
+
+>>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
 ## Lisensi
 
 Hak Cipta © 2026 **Roniarta Sibarani**. Dilisensikan di bawah [MIT
 License](LICENSE).
+<<<<<<< HEAD
+=======
+
+------------------------------------------------------------------------
+>>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
