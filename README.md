@@ -456,12 +456,7 @@ Untuk menghentikan layanan:
 docker compose down
 ```
 
-<<<<<<< HEAD
-
-------------------------------------------------------------------------
-
-=======
->>>>>>> e6e04cc (feat: add LK-11 model monitoring with Prometheus and Grafana)
+-------------------------------------------------------------------------------------
 ## Serving Model dan Simulasi Scaling
 
 Pengujian dilakukan di Windows melalui VS Code PowerShell dan Docker Desktop.
